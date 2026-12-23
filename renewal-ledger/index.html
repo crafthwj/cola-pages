@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal Ledger — every renewal in view, every cancellation path spelled out</title>
+<meta name="description" content="A local-first subscription ledger concept: decision-first home, channel-first cancellation guides, both statuses recorded. Eight-screen board and a ten-page product plan.">
+<style>
+  :root{
+    --ink:#16222e; --body:#3b4753; --muted:#6e7b87; --line:#e3eae8;
+    --green:#1c8b6f; --deep:#153a36; --deep2:#1f6454; --mint:#e8f5f0; --amber:#a96a12; --amberbg:#fff3dc;
+    --bg:#f6f8f8; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);font-family:"Helvetica Neue",Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
+  h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.15;margin:0}
+  h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+  h3{font-size:19px;font-weight:750}
+  p{margin:0}
+  .eyebrow{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#4f8979}
+  .lead{font-size:18px;color:#4c5a66;line-height:1.6}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,248,248,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:16px}
+  .brand .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--deep),var(--green));color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.02em}
+  .brand small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5e9182;border:1px solid #cfe2db;border-radius:99px;padding:2px 8px}
+  .links{display:flex;align-items:center;gap:22px}
+  .links a{text-decoration:none;color:#46535f;font-size:14px;font-weight:600}
+  .links a:hover{color:var(--green)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 16px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn.primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(28,139,111,.24)}
+  .btn.primary:hover{background:#177a62}
+  .btn.ghost{background:#fff;border-color:#d7e2df;color:#2e4a42}
+  .btn.ghost:hover{border-color:#b9d3cb}
+  .btn.small{padding:8px 13px;font-size:13px;border-radius:10px}
+  .burger{display:none;background:none;border:0;font-size:22px;color:var(--ink);cursor:pointer}
+
+  /* hero */
+  .hero{padding:76px 0 40px;text-align:center}
+  .hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:820;max-width:1080px;margin:14px auto 0}
+  .hero .lead{max-width:720px;margin:18px auto 0}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#4d5f59}
+  .hero-note{margin-top:18px;font-size:12.5px;color:var(--muted)}
+
+  /* sections */
+  section{padding:64px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:760px}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:16.5px}
+  .kicker{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#4f8979;margin-bottom:8px}
+
+  /* board */
+  .board-frame{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 24px 60px rgba(22,45,55,.08)}
+  .board-frame img{display:block;width:100%;height:auto;border-radius:12px}
+  .board-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* cards */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card .num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:12px}
+  .card .num.amber{background:var(--amberbg);color:var(--amber)}
+  .card .num.blue{background:#e8eefc;color:#4a68c9}
+  .card .num.green{background:var(--mint);color:#1a745d}
+  .card p{margin-top:8px;color:#55636f;font-size:14.5px}
+  .card h3{font-size:17px}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+  .step .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:#5e9182}
+  .step h3{margin:6px 0 8px}
+  .step p{font-size:14.5px;color:#55636f}
+  .step ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:#55636f}
+  .step li{margin:4px 0}
+  .duo{display:flex;gap:10px;margin-top:14px}
+  .duo div{flex:1;background:#eef7f2;border:1px solid #d5ebe1;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#2a5148;line-height:1.4}
+  .duo b{display:block;color:#1a6b58;font-size:12.5px}
+  .duo small{display:block;color:#5f8c7f;font-size:11px;margin-top:2px}
+
+  /* channels */
+  .channels{margin-top:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .chan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .chan .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;margin-bottom:10px}
+  .chan h3{font-size:15px}
+  .chan dl{margin:8px 0 0}
+  .chan dt{font-size:10.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#8a97a3;margin-top:8px}
+  .chan dd{margin:2px 0 0;font-size:12.5px;color:#4f5f6b;line-height:1.45}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#2d5a50;word-break:break-word}
+  .fine{margin-top:14px;font-size:12.5px;color:var(--muted)}
+
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;max-width:860px}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+  .plan.pro{border-color:#b9dccf;background:linear-gradient(180deg,#f6fbf9,#fff)}
+  .plan .tag{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#5e9182}
+  .plan .amt{font-size:34px;font-weight:800;color:var(--ink);margin:6px 0 2px;letter-spacing:-.02em}
+  .plan .amt span{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .plan p.sub{font-size:13.5px;color:var(--muted)}
+  .plan ul{margin:14px 0 0;padding-left:18px;font-size:14.5px}
+  .plan li{margin:6px 0}
+  .badge{display:inline-block;font-size:11px;font-weight:700;background:var(--mint);color:#1a745d;border-radius:99px;padding:3px 10px;margin-left:6px}
+
+  /* plan block */
+  .planbox{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;background:linear-gradient(135deg,#153a36,#1f6454 62%,#2b8c6f);border-radius:24px;padding:34px;color:#d6ece5}
+  .planbox h2{color:#fff}
+  .planbox p{margin-top:10px;font-size:15.5px;color:#cfe8e1}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:#b7dcd1}
+  .planbox .cta{justify-content:flex-start;margin-top:20px}
+  .planbox .btn.primary{background:#fff;color:#145546;box-shadow:none}
+  .planbox .btn.ghost{background:transparent;color:#e3f4ee;border-color:rgba(255,255,255,.35)}
+  .planbox .btn.ghost:hover{border-color:#fff}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:10px}
+  details summary{font-weight:700;color:var(--ink);cursor:pointer;font-size:15.5px}
+  details p{margin-top:8px;color:#55636f;font-size:14.5px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;background:#fff}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .foot a{color:#3c6c60;text-decoration:none;font-weight:600}
+
+  /* responsive */
+  @media(max-width:940px){
+    .grid3,.steps{grid-template-columns:1fr}
+    .channels{grid-template-columns:repeat(2,1fr)}
+    .planbox{grid-template-columns:1fr;padding:26px}
+    .price-grid{grid-template-columns:1fr}
+    .links{position:fixed;inset:64px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:18px 24px;gap:14px;display:none}
+    .links.open{display:flex}
+    .burger{display:block}
+  }
+  @media(max-width:560px){
+    .channels{grid-template-columns:1fr}
+    section{padding:46px 0}
+    .hero{padding:48px 0 30px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">RL</span> Renewal Ledger <small>Concept</small></a>
+    <nav class="links" id="links">
+      <a href="#problem">The problem</a>
+      <a href="#how">How it works</a>
+      <a href="#channels">Channels</a>
+      <a href="#screens">Screens</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary small" href="plan.pdf">Product plan · PDF</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Subscription tracker · Concept V2.1 · December 2026</div>
+      <h1>Every renewal in view.<br>Every cancellation path spelled out.</h1>
+      <p class="lead">Renewal Ledger is a local-first subscription ledger for people with 4–10 digital memberships. It puts the decisions first, helps you cancel through the right billing channel, and records both statuses afterwards: auto-renew off, access lasts until.</p>
+      <div class="cta">
+        <a class="btn primary" href="#screens">See the eight screens</a>
+        <a class="btn ghost" href="plan.pdf">Read the product plan · PDF</a>
+      </div>
+      <div class="chips">
+        <span class="chip">No bank linking</span>
+        <span class="chip">No account required</span>
+        <span class="chip">No cancelling on your behalf</span>
+        <span class="chip">5 billing channels</span>
+      </div>
+      <p class="hero-note">Renewal Ledger is a concept study, not a shipped app. Amounts, services and dates are demo data.</p>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">The problem</div>
+        <h2>Three hassles that keep coming back</h2>
+        <p>System settings show the subscriptions that belong to their own channel. The bill in your hand spans three or four of them.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="num amber">?</div>
+          <h3>Where is this billed?</h3>
+          <p>Statement descriptors like <span class="mono">PAYPAL *STREAMINGTV</span> or <span class="mono">APPLE.COM/BILL</span> mean nothing at a glance — and the cancel button lives somewhere else.</p>
+        </div>
+        <div class="card">
+          <div class="num blue">!</div>
+          <h3>Off isn’t the same as expiring</h3>
+          <p>Turn auto-renew off and people assume access ends now. Or delete the app and assume the charge stops. Neither is quite true.</p>
+        </div>
+        <div class="card">
+          <div class="num green">✓</div>
+          <h3>What’s worth keeping?</h3>
+          <p>Without a record over time, every renewal becomes a gut call made at the worst possible moment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">How it works</div>
+        <h2>Log it. Decide. Cancel — and record.</h2>
+        <p>Four tabs: Home, Subscriptions, Guides, Review. Every core path is at most two taps away.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>Log it</h3>
+          <p>Start from a common-service template, or paste a statement / upload a screenshot. Anything detected lands in a review queue and is written only after you confirm; duplicates already in the ledger are flagged.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>Decide</h3>
+          <p>Home is a queue, not a dashboard: trials ending, channels unverified, prices changed. Ordinary renewals stay quiet below and are highlighted in the last three days.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>Cancel &amp; record</h3>
+          <p>Pick the channel, follow the verified steps, then record two things separately. The ledger keeps the history and stops reminding you.</p>
+          <div class="duo">
+            <div><b>✓ Auto-renew: off</b><small>confirmed today</small></div>
+            <div><b>✓ Access until Dec 26</b><small>confirmed separately</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="channels">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cancellation guides</div>
+        <h2>Find the channel first. Then the steps.</h2>
+        <p>The first screen of a guide is not steps — it is a question: who is charging this card? Five channels cover most consumer subscriptions.</p>
+      </div>
+      <div class="channels">
+        <div class="chan">
+          <div class="ico" style="background:#1b2330">A</div>
+          <h3>Apple App Store</h3>
+          <dl>
+            <dt>Statement may read</dt><dd class="mono">APPLE.COM/BILL · Apple Services</dd>
+            <dt>Where to cancel</dt><dd>Settings → [your name] → Subscriptions</dd>
+          </dl>
+        </div>
+        <div class="chan">
+          <div class="ico" style="background:#1c8b6f">G</div>
+          <h3>Google Play</h3>
+          <dl>
+            <dt>Statement may read</dt><dd class="mono">GOOGLE *developer · GOOGLE PLAY</dd>
+            <dt>Where to cancel</dt><dd>Play Store → profile → Payments &amp; subscriptions</dd>
+          </dl>
+        </div>
+        <div class="chan">
+          <div class="ico" style="background:#2b6bd8">P</div>
+          <h3>PayPal</h3>
+          <dl>
+            <dt>Statement may read</dt><dd class="mono">PAYPAL *merchant · PP.merchant</dd>
+            <dt>Where to cancel</dt><dd>Settings → Payments → Automatic payments</dd>
+          </dl>
+        </div>
+        <div class="chan">
+          <div class="ico" style="background:#7d8a94">C</div>
+          <h3>Card / bank debit</h3>
+          <dl>
+            <dt>Statement may read</dt><dd>Merchant name with a recurring descriptor, or a bank debit label</dd>
+            <dt>Where to cancel</dt><dd>The merchant’s account page, or your bank’s card controls / recurring payments</dd>
+          </dl>
+        </div>
+        <div class="chan">
+          <div class="ico" style="background:#a96a12">M</div>
+          <h3>Merchant direct</h3>
+          <dl>
+            <dt>Statement may read</dt><dd>The brand name, sometimes with a billing suffix</dd>
+            <dt>Where to cancel</dt><dd>Merchant website → Account → Billing / Membership</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="fine">Summaries of public help pages. Descriptor formats change by app version, bank and country — check your own statement before acting. Deleting an app is not cancelling; turning auto-renew off is not a refund.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Interface concept · Figure 1</div>
+        <h2>Eight screens, one loop</h2>
+        <p>Home → subscription list → details → add subscription → cancellation guide → after cancelling → monthly review → first run. All amounts, names and dates are demo data.</p>
+      </div>
+      <div class="board-frame">
+        <a href="screens.png"><img src="screens.png" alt="Renewal Ledger concept board: eight mobile screens showing home, subscription list, details, add subscription, cancellation guide, after cancelling, monthly review and first run."></a>
+        <div class="board-cap">
+          <span>Renewal Ledger · Concept board V2.1 · December 2026</span>
+          <span><a href="screens.png">Open the full-size board (PNG, 1960 × 2107)</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Pricing</div>
+        <h2>Free for the ledger. Pro for sync.</h2>
+        <p>The free tier keeps the full ledger, reminders and every cancellation guide — that is the trust base, and it is never paywalled.</p>
+      </div>
+      <div class="price-grid">
+        <div class="plan">
+          <div class="tag">Free</div>
+          <div class="amt">$0</div>
+          <p class="sub">Everything you need to know, cancel and record.</p>
+          <ul>
+            <li>Full subscription ledger</li>
+            <li>Renewal and trial reminders</li>
+            <li>All five-channel cancellation guides</li>
+            <li>Monthly review and your marks</li>
+            <li>Local-first data; export or delete anytime</li>
+          </ul>
+        </div>
+        <div class="plan pro">
+          <div class="tag">Pro <span class="badge">planned test price</span></div>
+          <div class="amt">$19.99 <span>/ year · or $2.99 / month</span></div>
+          <p class="sub">Optional extras for people who want their ledger everywhere.</p>
+          <ul>
+            <li>Cloud backup and multi-device sync</li>
+            <li>Custom reminder timing</li>
+            <li>Export and annual statement</li>
+            <li>Family sharing</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Planned pricing for the concept — nothing is on sale. V1 is not chasing revenue; it tests whether people keep recording.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="plan">
+    <div class="wrap">
+      <div class="planbox">
+        <div>
+          <div class="kicker" style="color:#9fd3c2">The plan</div>
+          <h2>Ten pages, one product thesis</h2>
+          <p>Users and scenarios, competition, design rules, data model, an eight-week delivery plan with acceptance metrics, pricing, risks and the decisions still open. Written in English for US &amp; EU launch.</p>
+          <div class="cta">
+            <a class="btn primary" href="plan.pdf">Download the product plan · PDF</a>
+            <a class="btn ghost" href="screens.png">View the concept board</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>8</b><span>concept screens</span></div>
+          <div class="stat"><b>5</b><span>cancellation channels</span></div>
+          <div class="stat"><b>8 wks</b><span>to first release</span></div>
+          <div class="stat"><b>$19.99</b><span>planned Pro / year</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>Straight answers</h2>
+      </div>
+      <details open>
+        <summary>Is Renewal Ledger available to download?</summary>
+        <p>Not yet. This page publishes the V2.1 concept: an eight-screen design board and a ten-page product plan. There is no app and no waitlist to join.</p>
+      </details>
+      <details>
+        <summary>Does it connect to my bank or cards?</summary>
+        <p>No. The concept is manual and local-first: you add subscriptions yourself. Detection (on-device screenshot OCR or pasted statement text) is an opt-in experiment, off by default. Cloud backup is opt-in too.</p>
+      </details>
+      <details>
+        <summary>Will it cancel subscriptions for me?</summary>
+        <p>No. It points you to the right place, walks through the steps and then records the result. The cancellation is always done and confirmed by you.</p>
+      </details>
+      <details>
+        <summary>Where do the cancellation steps come from?</summary>
+        <p>Public help pages for each platform. Every guide carries a last-verified date and is designed to be re-checked monthly; labels and paths change with app versions and regions.</p>
+      </details>
+      <details>
+        <summary>Why “Renewal Ledger”?</summary>
+        <p>It is a working title. Naming is still an open decision in the plan — Renewly, SubTrail, SubMinder and SubLedger are already used by small apps.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>Renewal Ledger · Concept V2.1 · December 2026 · Demo data only.</div>
+    <div><a href="plan.pdf">Product plan (PDF)</a> · <a href="screens.png">Concept board (PNG)</a> · <a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script>
+  var b = document.getElementById('burger'), l = document.getElementById('links');
+  b.addEventListener('click', function(){ l.classList.toggle('open'); });
+  l.addEventListener('click', function(e){ if(e.target.tagName === 'A') l.classList.remove('open'); });
+</script>
+</body>
+</html>
